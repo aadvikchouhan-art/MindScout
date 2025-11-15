@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mindscout
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.server:app --host 0.0.0.0 --port 8000
+    plan: free
+    envVars:
+      - key: BING_API_KEY
+        sync: false
+      - key: BING_ENDPOINT
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
